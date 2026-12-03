@@ -10,7 +10,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E)
 ![Language](https://img.shields.io/badge/Language-English_IN-blue)
 
-[Project Website](https://chintu1-035.github.io/SmartCampus-Management-System/)
+[Project Website](https://upendra035.github.io/SmartCampus-Management-System/)
 
 ---
 
@@ -158,7 +158,7 @@ SmartCampus-Management-System/
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/chintu1-035/SmartCampus-Management-System.git
+git clone https://github.com/upendra035/SmartCampus-Management-System.git
 cd SmartCampus-Management-System
 ```
 
@@ -244,14 +244,14 @@ verification remain pending.
 
 ## 12. Project Website
 
-[SmartCampus Management System](https://chintu1-035.github.io/SmartCampus-Management-System/)
+[SmartCampus Management System](https://upendra035.github.io/SmartCampus-Management-System/)
 
 The website provides project information and documentation.
 It is not a live deployment of the Django application.
 
 ## 13. Developer
 
-**GitHub:** [chintu1-035](https://github.com/chintu1-035)
+**GitHub:** [upendra035](https://github.com/upendra035)
 
 **Project Category:** Academic Software Development
 
