@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+{% load static custom_filters %}
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}"><title>Faculty Marks Entry</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f9;padding:20px}.container{max-width:1100px;margin:auto;background:white;padding:25px;border-radius:12px;box-shadow:0 3px 10px #0001}
+h2{color:#2c3e50}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{padding:11px;border:1px solid #ddd;text-align:left}th{background:#34495e;color:white}
+input,select{padding:8px;border:1px solid #ccc;border-radius:5px}input[type=number]{width:95px}input[type=text]{width:160px}button{background:#3498db;color:white;border:0;padding:12px 20px;border-radius:6px;cursor:pointer;margin-top:15px}
+.back{display:inline-block;margin-bottom:18px;text-decoration:none;color:#3498db}.message{padding:10px;background:#e8f8f5;margin:10px 0;border-radius:5px}
+@media(max-width:650px){body{padding:8px}.container{padding:10px;overflow-x:auto}table{font-size:13px}}
+</style></head><body><main class="container">
+<a class="back" href="{% url 'faculty_dashboard' %}">← Back to Dashboard</a>
+<h2>Exam Marks Entry / Edit</h2><p>Faculty: <b>{{ faculty.full_name }}</b> | Department: {{ faculty.department }} | Subject: {{ faculty.subject }}</p>
+{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+<form method="get" style="margin:16px 0"><label><b>Choose Exam:</b></label>
+<select name="examination" required onchange="this.form.submit()"><option value="">-- Select Exam --</option>
+{% for exam in examinations %}<option value="{{ exam.id }}" {% if selected_exam and selected_exam.id == exam.id %}selected{% endif %}>{{ exam.exam_name }} | {{ exam.subject }} | {{ exam.total_marks }} marks</option>{% endfor %}
+</select><noscript><button type="submit">Load Exam</button></noscript></form>
+{% if selected_exam %}
+<p><b>Selected:</b> {{ selected_exam.exam_name }} — {{ selected_exam.subject }} (max {{ selected_exam.total_marks }} marks). Existing marks are prefilled and editable.</p>
+<form method="post">{% csrf_token %}<input type="hidden" name="examination" value="{{ selected_exam.id }}">
+<table><thead><tr><th>Student ID</th><th>Student Name</th><th>Marks (0–{{ selected_exam.total_marks }})</th><th>Remarks</th></tr></thead><tbody>
+{% for student in students %}{% with current=existing_results|get_item:student.id %}
+<tr><td>{{ student.student_id }}</td><td>{{ student.full_name }}</td><td><input type="number" name="marks_{{ student.id }}" min="0" max="{{ selected_exam.total_marks }}" step="1" value="{% if current %}{{ current.marks_obtained }}{% endif %}" placeholder="Marks"></td><td><input type="text" name="remarks_{{ student.id }}" value="{% if current %}{{ current.remarks }}{% endif %}" placeholder="Remarks"></td></tr>
+{% endwith %}{% endfor %}
+</tbody></table><button type="submit">Save / Update Marks</button></form>
+{% else %}<p>Select an examination to load marks for editing or entry.</p>{% endif %}
+</main></body></html>

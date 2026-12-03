@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Faculty Exam Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #3498db;
+        }
+
+        .pass {
+            color: green;
+            font-weight: bold;
+        }
+
+        .fail {
+            color: red;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{% url 'faculty_dashboard' %}">← Back to Dashboard</a>
+
+    <h2>Examination Results</h2>
+
+    <p>
+        Faculty: <b>{{ faculty.full_name }}</b> |
+        Department: <b>{{ faculty.department }}</b>
+    </p>
+
+    {% if result_groups %}
+    {% for category, group_results in result_groups.items %}
+    <h3>{{ category }}</h3>
+    <table><tr><th>Student ID</th><th>Student Name</th><th>Exam</th><th>Subject</th><th>Marks</th><th>Total</th><th>Percentage</th><th>Grade</th><th>Remarks</th></tr>
+    {% for result in group_results %}
+    <tr><td>{{ result.student.student_id }}</td><td>{{ result.student.full_name }}</td><td>{{ result.examination.exam_name }}</td><td>{{ result.examination.subject }}</td><td>{{ result.marks_obtained }}</td><td>{{ result.examination.total_marks }}</td><td>{{ result.percentage }}%</td><td>{{ result.grade }}</td><td>{{ result.remarks|default:"-" }}</td></tr>
+    {% endfor %}</table>
+    {% endfor %}
+    {% else %}<p class="empty">No examination results found.</p>{% endif %}
+
+</div>
+
+</body>
+</html>

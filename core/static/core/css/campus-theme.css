@@ -1,0 +1,37 @@
+:root{--campus-navy:#102a43;--campus-blue:#1d4ed8;--campus-accent:#0ea5e9;--campus-bg:#f3f7fb;--campus-text:#172b4d;--campus-muted:#64748b;--campus-border:#dbe5ef;--campus-radius:14px;--campus-shadow:0 8px 28px rgba(15,42,67,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif!important;line-height:1.55;color:var(--campus-text)!important;background:var(--campus-bg)!important;font-size:15px}h1,h2,h3,h4{font-weight:700;line-height:1.25;letter-spacing:-.015em;color:var(--campus-navy)}h1{font-size:clamp(1.45rem,3vw,2.1rem)}h2{font-size:clamp(1.2rem,2vw,1.55rem)}h3{font-size:1.08rem}p,label,li{line-height:1.6}a{color:var(--campus-blue);text-underline-offset:3px}button,.button,input[type=submit]{cursor:pointer}button,input[type=submit]{font:inherit;font-weight:600;border:0;border-radius:9px;padding:10px 16px;background:var(--campus-blue);color:white;transition:filter .15s ease}button:hover,input[type=submit]:hover{filter:brightness(.92)}input,select,textarea{font:inherit!important;max-width:100%;padding:10px 12px!important;border:1px solid #cbd5e1!important;border-radius:9px!important;background:#fff;color:var(--campus-text)}input:focus,select:focus,textarea:focus{outline:3px solid #93c5fd!important;outline-offset:1px}table{border-collapse:collapse!important;width:100%;background:white;border-radius:10px;overflow:hidden;box-shadow:var(--campus-shadow)}th{background:#eaf2fb!important;color:#163b65!important;font-weight:700;text-align:left}th,td{padding:11px 12px!important;border-bottom:1px solid var(--campus-border)!important}tr:hover td{background:#f8fbff} .card,.cards>div,.container>div.card,.hero{border-radius:var(--campus-radius)!important;box-shadow:var(--campus-shadow)!important;border:1px solid #e4edf5!important}header,.header,.topbar{background:var(--campus-navy)!important}nav{flex-wrap:wrap} .sidebar{overflow-y:auto} .message,.alert{padding:12px 14px;border-radius:9px;margin:10px 0;background:#e0f2fe;color:#075985} .empty-state{padding:32px;text-align:center;color:var(--campus-muted);border:1px dashed #b8c8d8;border-radius:12px;background:#fff} .campus-hero{position:relative;isolation:isolate;overflow:hidden;background:#102a43 url('../img/campus-background.jpg') center/cover no-repeat!important;color:white!important;border-radius:18px;padding:clamp(26px,5vw,56px)!important;min-height:220px}.campus-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(9,30,55,.88),rgba(9,30,55,.42));z-index:-1}.campus-hero h1,.campus-hero h2,.campus-hero p{color:white!important}.library-banner{position:relative;isolation:isolate;overflow:hidden;background:#143b62 url('../img/library-illustration.svg') center/cover no-repeat;color:white;border-radius:15px;padding:28px 30px;margin:16px 0 24px;min-height:150px}.library-banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,34,57,.88),rgba(11,34,57,.25));z-index:-1}.library-banner h1,.library-banner h2,.library-banner p{color:white!important}.login-box{position:relative;z-index:1;max-width:440px!important;width:min(440px,calc(100% - 28px))!important;margin:16px!important;box-shadow:0 24px 65px rgba(7,20,38,.25)!important;border:1px solid rgba(255,255,255,.55)!important}.login-campus-bg{background:#102a43 url('../img/campus-background.jpg') center/cover no-repeat!important;position:relative}.login-campus-bg:before{content:"";position:fixed;inset:0;background:rgba(8,25,45,.68);z-index:0}.logout{float:none!important}.container,.main{max-width:100%;min-width:0}.main{margin-left:250px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}.cards>div{padding:20px;background:white}.container{padding:clamp(14px,3vw,32px)!important} .card{padding:clamp(16px,2.5vw,24px)!important;margin-bottom:18px!important;background:white!important}form{max-width:100%}img{max-width:100%;height:auto}@media(max-width:900px){.sidebar{position:relative!important;width:100%!important;height:auto!important}.main{margin-left:0!important;padding:16px!important}.sidebar a{display:inline-block!important}.container{padding:14px!important}}@media(max-width:600px){body{font-size:14px}.hero{width:94%!important;padding:20px!important;margin:16px auto!important}.cards{grid-template-columns:1fr}.topbar{flex-direction:column;align-items:flex-start!important;gap:10px}.library-banner{padding:20px;min-height:120px}table{display:block;overflow-x:auto;white-space:nowrap}th,td{padding:9px!important}.login-box{padding:24px!important}}
+
+/* UI fixes: campus image banner and accessible heading/table contrast */
+.page-banner { margin: 0 0 22px; min-height: 130px; padding: 24px !important; }
+.page-banner h2 { color: #fff !important; font-size: clamp(24px, 3vw, 32px); margin: 0 0 8px; }
+.page-banner p { color: #f1f7ff !important; margin: 0; }
+table th { background: #edf3f8 !important; color: #18324b !important; font-weight: 700; }
+table td { color: #243447; }
+h1, h2, h3 { color: #18324b; }
+.campus-hero h1, .campus-hero h2, .campus-hero h3 { color: #fff !important; }
+.campus-hero p { color: #f1f7ff !important; }
+@media (max-width: 600px) {
+  .page-banner { padding: 18px !important; min-height: 110px; }
+}
+
+/* Contrast fix for dark management headers like Faculty Management */
+.topbar h1, .topbar h2, header h1, header h2, .header h1, .header h2 { color: #ffffff !important; }
+.topbar.campus-hero { margin-bottom: 25px; }
+
+/* Consistent accessible campus management surfaces */
+:root { --campus-ink: #17324a; --campus-muted: #526779; --campus-line: #d8e1e8; --campus-paper: #ffffff; }
+body { color: var(--campus-ink); }
+h1,h2,h3,h4,label,th { color: var(--campus-ink); }
+table { color: var(--campus-ink); background: #fff; }
+th { background: #eaf0f5 !important; color: #17324a !important; font-weight: 700; }
+td { color: #263e52; }
+input,select,textarea { color: #20384d; background: #fff; border: 1px solid #b9c8d4; border-radius: 7px; padding: .65rem; max-width: 100%; }
+button,.btn,.add-btn { background: #234b68; color: #fff; border: 0; border-radius: 7px; }
+button:hover,.btn:hover,.add-btn:hover { background: #17364f; color: #fff; }
+.card,.container { box-shadow: 0 8px 26px rgba(20,48,70,.08); }
+@media (max-width: 700px) {
+  body { padding: 14px !important; }
+  .container { padding: 16px !important; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+  input[type=file] { width: 100%; }
+}

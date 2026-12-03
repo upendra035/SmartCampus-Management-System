@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Add Exam Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #263859;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Exam Result</h1>
+    <p>Smart Campus Management System</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Student</label>
+        <select name="student" required>
+            <option value="">-- Select Student --</option>
+
+            {% for student in students %}
+                <option value="{{ student.pk }}">
+                    {{ student.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Select Examination</label>
+        <select name="examination" required>
+            <option value="">-- Select Examination --</option>
+
+            {% for exam in examinations %}
+                <option value="{{ exam.pk }}">
+                    {{ exam.exam_name }} - {{ exam.subject }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Marks Obtained</label>
+        <input type="number" name="marks_obtained"
+               min="0" required>
+
+        <label>Remarks</label>
+        <textarea name="remarks" rows="3"></textarea>
+
+        <button type="submit">Save Result</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'result_list' %}">← Back to Results</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+<title>Parent Portal Account</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f1f5f9;padding:25px}.card{max-width:520px;margin:30px auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px #0001}
+label{display:block;margin:14px 0 6px}input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:7px}button{width:100%;padding:12px;background:#2563eb;color:white;border:0;border-radius:7px;margin-top:20px}.messages{color:#b91c1c}
+</style></head><body>
+<div class="card"><h1>Set Up Parent Login</h1>
+<p><b>Parent:</b> {{ parent.full_name }}</p>
+{% for message in messages %}<p class="messages">{{ message }}</p>{% endfor %}
+<form method="post">{% csrf_token %}
+<label>Parent email / Login email</label><input type="email" name="email" value="{{ parent.email|default:'' }}" required autocomplete="email">
+<label>New password</label><input type="password" name="password" required minlength="8" autocomplete="new-password">
+<label>Confirm password</label><input type="password" name="confirm_password" required minlength="8" autocomplete="new-password">
+<button type="submit">Save Portal Password</button></form>
+<p><a href="{% url 'parent_list' %}">Back to Parent List</a></p></div></body></html>

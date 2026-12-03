@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+{% load static custom_filters %}
+<html lang="en-IN">
+
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Issued Books</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1, h3 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 25px;
+        }
+
+        th {
+            background: #263b80;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .returned {
+            color: green;
+            font-weight: bold;
+        }
+
+        .issued {
+            color: red;
+            font-weight: bold;
+        }
+
+        .top-link {
+            display: inline-block;
+            background: #263b80;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Issued Books</h1>
+    <h3>Smart Campus Management System</h3>
+
+    <a href="{% url 'issue_book' %}" class="top-link">
+        + Issue New Book
+    </a>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <table>
+        <tr>
+            <th>Book</th>
+            <th>Student</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+            <th>Action</th>
+        </tr>
+
+        {% for issue in issues %}
+        <tr>
+            <td>{{ issue.book.title }}</td>
+            <td>{{ issue.student.full_name }}</td>
+            <td>{{ issue.issue_date }}</td>
+            <td>{{ issue.due_date }}</td>
+
+            <td>
+                {{ issue.return_date|default:"Not Returned" }}
+            </td>
+
+            <td>
+                {% if issue.is_returned %}
+                    <span class="returned">Returned</span>
+                {% else %}
+                    <span class="issued">Issued</span>
+                {% endif %}
+            </td>
+
+            <td>₹{{ issue.fine_amount|indian_amount }}</td>
+
+            <td>
+                {% if not issue.is_returned %}
+                    <form method="POST" action="{% url 'return_book' issue.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Return Book</button>
+                    </form>
+                {% else %}
+                    <span class="returned">Completed</span>
+                {% endif %}
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="8">No books issued yet.</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br><br>
+
+    <a href="{% url 'book_list' %}">Back to Library</a>
+
+</body>
+</html>

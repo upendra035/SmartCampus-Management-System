@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ portal_role }} Leave Requests | Smart Campus</title>
+  <style>
+    body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;color:#0f172a}
+    main{max-width:960px;margin:24px auto;padding:16px}
+    .card{background:#fff;border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 2px 9px #0000000d}
+    label{display:block;margin:12px 0 6px;font-weight:bold} input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:6px}
+    button{padding:10px 16px;background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer;margin-top:12px}
+    table{width:100%;border-collapse:collapse} th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0}
+    .status{font-weight:bold}.Pending{color:#b45309}.Approved{color:#15803d}.Rejected{color:#b91c1c}
+    .errors{color:#b91c1c}.message{padding:10px;background:#eff6ff;border-radius:6px;margin-bottom:12px}
+    @media(max-width:640px){table{font-size:13px}th,td{padding:6px}main{padding:8px}}
+  </style>
+</head>
+<body><main>
+  <h1>{{ portal_role }} Leave Requests</h1>
+  <p><a href="{% if portal_role == 'Student' %}{% url 'student_dashboard' %}{% else %}{% url 'faculty_dashboard' %}{% endif %}">← Back to dashboard</a></p>
+  {% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}
+  <section class="card"><h2>Submit a leave request</h2>
+    <form method="post">{% csrf_token %}
+      {% for field in form %}<label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="errors">{{ field.errors }}</div>{% endif %}{% endfor %}
+      {% if form.non_field_errors %}<div class="errors">{{ form.non_field_errors }}</div>{% endif %}
+      <button type="submit">Submit Request</button>
+    </form>
+  </section>
+  <section class="card"><h2>My request history</h2>
+    {% if leave_requests %}<table><thead><tr><th>Type</th><th>Dates</th><th>Reason</th><th>Status</th><th>Review note</th></tr></thead><tbody>
+    {% for leave in leave_requests %}<tr><td>{{ leave.leave_type }}</td><td>{{ leave.start_date }} – {{ leave.end_date }}</td><td>{{ leave.reason }}</td><td class="status {{ leave.status }}">{{ leave.status }}</td><td>{{ leave.review_comment|default:'—' }}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p>No leave requests yet.</p>{% endif %}
+  </section>
+</main></body></html>

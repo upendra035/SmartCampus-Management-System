@@ -1,0 +1,11 @@
+DATE_FORMAT = "d-m-Y"
+SHORT_DATE_FORMAT = "d-m-Y"
+DATETIME_FORMAT = "d-m-Y, h:i A"
+SHORT_DATETIME_FORMAT = "d-m-Y, h:i A"
+TIME_FORMAT = "h:i A"
+DATE_INPUT_FORMATS = ["%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d"]
+TIME_INPUT_FORMATS = ["%H:%M:%S", "%H:%M", "%I:%M %p"]
+DECIMAL_SEPARATOR = "."
+THOUSAND_SEPARATOR = ","
+NUMBER_GROUPING = (3, 2, 0)
+FIRST_DAY_OF_WEEK = 1

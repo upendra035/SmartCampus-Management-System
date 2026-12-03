@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Add Timetable</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        h2 { color: #18324b; }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <section class="campus-hero page-banner"><h2>Add Class Timetable</h2><p>Create a timetable entry for a department, section, and faculty.</p></section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Department</label>
+        <input type="text" name="department" required>
+
+        <label>Year</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <label>Section</label>
+        <input type="text" name="section" placeholder="A" required>
+
+        <label>Subject</label>
+        <input type="text" name="subject" required>
+
+        <label>Faculty</label>
+        <select name="faculty" required>
+            <option value="">Select Faculty</option>
+            {% for faculty in faculties %}
+                <option value="{{ faculty.pk }}">
+                    {{ faculty.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Day</label>
+        <select name="day" required>
+            <option value="">Select Day</option>
+            <option>Monday</option>
+            <option>Tuesday</option>
+            <option>Wednesday</option>
+            <option>Thursday</option>
+            <option>Friday</option>
+            <option>Saturday</option>
+        </select>
+
+        <label>Start Time</label>
+        <input type="time" name="start_time" required>
+
+        <label>End Time</label>
+        <input type="time" name="end_time" required>
+
+        <label>Room Number</label>
+        <input type="text" name="room_number" required>
+
+        <button type="submit">Save Timetable</button>
+    </form>
+
+    <br>
+    <a href="{% url 'timetable_list' %}">Back to Timetable</a>
+</div>
+
+</body>
+</html>

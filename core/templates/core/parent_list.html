@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Parent List - Smart Campus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h2 {
+            color: #253858;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #2563eb;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Parent Management</h2>
+
+    <a class="btn" href="{% url 'add_parent' %}">+ Add Parent</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Parent Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Student</th>
+                <th>Relationship</th>
+                <th>Portal Account</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for parent in parents %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ parent.full_name }}</td>
+                <td>{{ parent.email|default:"-" }}</td>
+                <td>{{ parent.phone|default:"-" }}</td>
+                <td>
+                    {% if parent.student %}
+                        {{ parent.student.full_name }}
+                    {% else %}
+                        Not Linked
+                    {% endif %}
+                </td>
+                <td>{{ parent.relationship }}</td>
+                <td><a class="btn" href="{% url 'parent_account_setup' parent.id %}">{% if parent.user %}Reset Password{% else %}Set Up Login{% endif %}</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No parent records found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="/" style="text-decoration:none;">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

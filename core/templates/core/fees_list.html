@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% load static custom_filters %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Fees Management</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; padding: 30px; }
+        .container { max-width: 1100px; margin: auto; background: white; padding: 25px; border-radius: 10px; }
+        h2 { color: #18324b; }
+        .add-btn { display: inline-block; background: #2563eb; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background: #eef3f8; color: #18324b; }
+        tr:nth-child(even) { background: #f2f2f2; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section class="campus-hero page-banner"><h2>Fees Management</h2><p>Track student fee payments, balances, and due dates.</p></section>
+
+    <a href="{% url 'add_fee' %}" class="add-btn">+ Add Student Fee</a>
+
+    <table>
+        <tr>
+            <th>Student</th>
+            <th>Total Amount</th>
+            <th>Paid Amount</th>
+            <th>Balance Amount</th>
+            <th>Due Date</th>
+            <th>Payment Status</th>
+        </tr>
+
+        {% for fee in fees %}
+        <tr>
+            <td>{{ fee.student.full_name }}</td>
+            <td>₹{{ fee.total_amount|indian_amount }}</td>
+            <td>₹{{ fee.paid_amount|indian_amount }}</td>
+            <td>₹{{ fee.balance_amount|indian_amount }}</td>
+            <td>{{ fee.due_date }}</td>
+            <td>{{ fee.payment_status }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No fee records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'home' %}">← Back to Dashboard</a>
+</div>
+</body>
+</html>

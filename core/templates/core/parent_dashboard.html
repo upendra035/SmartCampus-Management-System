@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+{% load static custom_filters %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Parent Dashboard - Smart Campus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+        }
+        header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+        }
+        .logout {
+            float: right;
+            color: white;
+            background: #dc2626;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .container { padding: 25px; }
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th { background: #2563eb; color: white; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a class="logout" href="{% url 'parent_logout' %}">Logout</a>
+    <h1>Parent Dashboard</h1><p><a href="{% url 'account_password_change' %}">Change Password</a></p>
+    <p>Welcome, {{ parent.full_name }}</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Student Profile</h2>
+        <p><b>Name:</b> {{ student.full_name }}</p>
+        <p><b>Student ID:</b> {{ student.student_id }}</p>
+        <p><b>Department:</b> {{ student.department }}</p>
+        <p><b>Year:</b> {{ student.year }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Attendance</h2>
+        <p><b>Total Classes:</b> {{ total_classes }}</p>
+        <p><b>Present:</b> {{ present_classes }}</p>
+        <h3>Attendance Percentage: {{ attendance_percentage }}%</h3>
+    </div>
+
+    <div class="card">
+        <h2>Exam Results</h2>
+        {% if exam_result_groups %}
+        {% for category, group_results in exam_result_groups.items %}
+        <h3>{{ category }}</h3>
+        <table><tr><th>Exam</th><th>Subject</th><th>Marks</th><th>Total</th><th>Grade</th></tr>
+        {% for result in group_results %}
+        <tr><td>{{ result.examination.exam_name }}</td><td>{{ result.examination.subject }}</td><td>{{ result.marks_obtained }}</td><td>{{ result.examination.total_marks }}</td><td>{{ result.grade }}</td></tr>
+        {% endfor %}</table>
+        {% endfor %}
+        {% else %}
+        <p>No exam results available.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Fee Details</h2>
+        <p><b>Total Fees:</b> ₹{{ total_fee|indian_amount }}</p>
+        <p><b>Paid:</b> ₹{{ total_paid|indian_amount }}</p>
+        <p><b>Pending:</b> ₹{{ total_balance|indian_amount }}</p>
+    </div>
+
+</div>
+</body>
+</html>

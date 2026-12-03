@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Library Books</title>
+</head>
+<body>
+
+<section class="library-banner"><h1>Library Management</h1><p>Library catalogue, availability, issue and return tracking</p></section>
+<h3>Smart Campus Management System</h3>
+
+<a href="{% url 'add_book' %}">+ Add New Book</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Book ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Publisher</th>
+        <th>Total Copies</th>
+        <th>Available Copies</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.book_id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.publisher }}</td>
+        <td>{{ book.total_copies }}</td>
+        <td>{{ book.available_copies }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No books available.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<a href="/">Back to Dashboard</a>
+
+</body>
+</html>

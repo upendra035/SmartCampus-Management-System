@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Add Parent - Smart Campus</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            color: #253858;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Parent + Portal Login</h2><p>Parent login email is the email entered below.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Parent Full Name</label>
+        <input type="text" name="full_name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" name="phone" required>
+
+        <label>Parent Portal Password</label>
+        <input type="password" name="password" autocomplete="new-password" required minlength="8">
+        <label>Confirm Parent Portal Password</label>
+        <input type="password" name="confirm_password" autocomplete="new-password" required minlength="8">
+
+        <label>Select Student</label>
+        <select name="student" required>
+            <option value="">-- Select Student --</option>
+            {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Relationship</label>
+        <select name="relationship" required>
+            <option value="">-- Select Relationship --</option>
+            <option value="Father">Father</option>
+            <option value="Mother">Mother</option>
+            <option value="Guardian">Guardian</option>
+        </select>
+
+        <button type="submit">Save Parent</button>
+    </form>
+
+    <a class="back" href="{% url 'parent_list' %}">View Parent List</a>
+</div>
+
+</body>
+</html>

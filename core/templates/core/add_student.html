@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            padding: 30px;
+        }
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+        h1 { color: #243b64; }
+        label { display: block; margin-top: 14px; }
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            margin-top: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #2459c4;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        a { display: inline-block; margin-top: 15px; color: #2459c4; }
+        .error { color: #b00020; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Add New Student</h1>
+
+    {% for message in messages %}
+        <p class="error">{{ message }}</p>
+    {% endfor %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Student ID</label>
+        <input type="text" name="student_id" required>
+
+        <label>Full Name</label>
+        <input type="text" name="full_name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Department</label>
+        <input type="text" name="department" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" required>
+
+        <label>Portal Password (Student ID will be the username)</label>
+        <input type="password" name="password" autocomplete="new-password" required minlength="8">
+        <label>Confirm Portal Password</label>
+        <input type="password" name="confirm_password" autocomplete="new-password" required minlength="8">
+
+        <label>Year</label>
+        <select name="year" required>
+            <option value="">Select Year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <button type="submit">Save Student</button>
+    </form>
+
+    <a href="{% url 'student_list' %}">Back to Student List</a>
+</div>
+</body>
+</html>
+

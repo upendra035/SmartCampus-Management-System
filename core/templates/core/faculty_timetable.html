@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Faculty Timetable</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a class="back" href="{% url 'faculty_dashboard' %}">← Dashboard</a>
+
+    <h1>📅 My Timetable</h1>
+
+    <h3>{{ faculty.full_name }} | {{ faculty.department }}</h3>
+
+    {% if timetable %}
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th>Subject</th>
+                <th>Year</th>
+                <th>Section</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Room</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for item in timetable %}
+            <tr>
+                <td>{{ item.day }}</td>
+                <td>{{ item.subject }}</td>
+                <td>{{ item.year }}</td>
+                <td>{{ item.section }}</td>
+                <td>{{ item.start_time }}</td>
+                <td>{{ item.end_time }}</td>
+                <td>{{ item.room_number }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <div class="empty">
+        No timetable assigned to you yet.
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

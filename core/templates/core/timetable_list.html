@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Class Timetable</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        h2 { color: #18324b; }
+        .add-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #263859;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <section class="campus-hero page-banner"><h2>Class Timetable Management</h2><p>View and manage class schedules across departments.</p></section>
+
+    <a href="{% url 'add_timetable' %}" class="add-btn">
+        + Add Timetable
+    </a>
+
+    <table>
+        <tr>
+            <th>Department</th>
+            <th>Year</th>
+            <th>Section</th>
+            <th>Subject</th>
+            <th>Faculty</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Room</th>
+        </tr>
+
+        {% for item in timetables %}
+        <tr>
+            <td>{{ item.department }}</td>
+            <td>{{ item.year }}</td>
+            <td>{{ item.section }}</td>
+            <td>{{ item.subject }}</td>
+            <td>{{ item.faculty.full_name }}</td>
+            <td>{{ item.day }}</td>
+            <td>{{ item.start_time|time:"h:i A" }}</td>
+            <td>{{ item.end_time|time:"h:i A" }}</td>
+            <td>{{ item.room_number }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="9">No timetable records available.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'home' %}">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>

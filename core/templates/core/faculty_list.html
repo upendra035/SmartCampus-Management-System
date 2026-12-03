@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Management | Smart Campus</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 28px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 4px 16px #00000010;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 { color: #173b70; }
+
+        .button {
+            display: inline-block;
+            padding: 12px 18px;
+            background: #2459c4;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .button:hover { background: #173b70; }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #2459c4;
+            text-decoration: none;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #edf3f8;
+            color: #18324b;
+        }
+
+        tr:hover { background: #f8faff; }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            background: #e5f8e9;
+            border-radius: 6px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 12px; }
+            .container { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="topbar campus-hero page-banner">
+            <h1>Faculty Management</h1>
+            <a class="button" href="{% url 'add_faculty' %}">+ Add Faculty</a>
+        </div>
+
+        <a class="back" href="{% url 'home' %}">← Back to Home</a>
+
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+
+        
+        <form method="get" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px;">
+            <input type="search" name="q" value="{{ q }}" placeholder="Search name, ID, email, subject" aria-label="Search faculty">
+            <select name="department" aria-label="Department filter">
+                <option value="">All departments</option>
+                {% for d in departments %}<option value="{{ d }}" {% if department_filter == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+            </select>
+            <button type="submit">Search / Filter</button><a href="{% url 'faculty_list' %}">Reset</a>
+        </form>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Faculty ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Subject</th>
+                        <th>Qualification</th>
+                        <th>Portal Login</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for faculty in faculties %}
+                    <tr>
+                        <td>{{ faculty.faculty_id }}</td>
+                        <td>{{ faculty.full_name }}</td>
+                        <td>{{ faculty.email }}</td>
+                        <td>{{ faculty.phone }}</td>
+                        <td>{{ faculty.department }}</td>
+                        <td>{{ faculty.subject }}</td>
+                        <td>{{ faculty.qualification }}</td>
+                        <td><a href="{% url 'faculty_account_setup' faculty.id %}">{% if faculty.user %}Reset Password{% else %}Set Up Login{% endif %}</a></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="empty">
+                            No faculty records yet. Click "Add Faculty" to create one.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    <nav aria-label="Pagination" style="margin-top:18px;">
+      {% if faculties.has_previous %}<a href="?q={{ q|urlencode }}&department={{ department_filter|urlencode }}&page={{ faculties.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ faculties.number }} of {{ faculties.paginator.num_pages }}</span>
+      {% if faculties.has_next %}<a href="?q={{ q|urlencode }}&department={{ department_filter|urlencode }}&page={{ faculties.next_page_number }}">Next</a>{% endif %}
+    </nav>
+        </div>
+
+    </main>
+</body>
+</html>
+

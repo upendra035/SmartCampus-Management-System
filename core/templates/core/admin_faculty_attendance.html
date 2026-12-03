@@ -1,0 +1,228 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Bulk Faculty Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        .date-form {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+        }
+
+        select, input[type="date"], input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .load-btn {
+            background: #3498db;
+            margin-top: 0;
+            padding: 9px 15px;
+        }
+
+        .load-btn:hover {
+            background: #2980b9;
+        }
+
+        .message {
+            padding: 12px;
+            background: #e8f8f5;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .info {
+            padding: 12px;
+            background: #eaf2f8;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Bulk Faculty Attendance</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- DATE SELECTION FORM -->
+    <form method="GET" class="date-form">
+
+        <label><b>Attendance Date:</b></label>
+
+        <input
+            type="date"
+            name="date"
+            value="{{ attendance_date|default:'' }}"
+            required
+        >
+
+        <button type="submit" class="load-btn">
+            Load Attendance
+        </button>
+
+    </form>
+
+    {% if attendance_date %}
+        <div class="info">
+            Attendance records loaded for selected date.
+            Existing attendance can be edited and saved.
+        </div>
+    {% endif %}
+
+    <!-- ATTENDANCE SAVE FORM -->
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input
+            type="hidden"
+            name="date"
+            value="{{ attendance_date|default:'' }}"
+        >
+
+        <table>
+
+            <tr>
+                <th>Faculty ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Subject</th>
+                <th>Status</th>
+                <th>Remarks</th>
+            </tr>
+
+            {% for faculty in faculties %}
+
+            <tr>
+
+                <td>{{ faculty.faculty_id }}</td>
+
+                <td>{{ faculty.full_name }}</td>
+
+                <td>{{ faculty.department }}</td>
+
+                <td>{{ faculty.subject }}</td>
+
+                <td>
+
+                    {% with record=existing_attendance|get_item:faculty.id %}
+
+                    <select name="status_{{ faculty.id }}">
+
+                        <option value="">Select</option>
+
+                        <option value="Present"
+                            {% if record.status == "Present" %}selected{% endif %}>
+                            Present
+                        </option>
+
+                        <option value="Absent"
+                            {% if record.status == "Absent" %}selected{% endif %}>
+                            Absent
+                        </option>
+
+                        <option value="Late"
+                            {% if record.status == "Late" %}selected{% endif %}>
+                            Late
+                        </option>
+
+                    </select>
+
+                    {% endwith %}
+
+                </td>
+
+                <td>
+
+                    {% with record=existing_attendance|get_item:faculty.id %}
+
+                    <input
+                        type="text"
+                        name="remarks_{{ faculty.id }}"
+                        value="{{ record.remarks|default:'' }}"
+                        placeholder="Optional remarks"
+                    >
+
+                    {% endwith %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <button type="submit">
+            Save All Attendance
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

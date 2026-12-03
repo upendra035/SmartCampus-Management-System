@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Examination | Smart Campus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #243b55;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            text-align: center;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Add Examination</h1>
+        <p class="subtitle">Smart Campus Management System</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="exam_name">Examination Name *</label>
+            <input
+                type="text"
+                id="exam_name"
+                name="exam_name"
+                placeholder="e.g. Mid-Term Examination"
+                required
+            >
+
+            <label for="subject">Subject *</label>
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="e.g. Database Management"
+                required
+            >
+
+            <label for="exam_date">Examination Date *</label>
+            <input
+                type="date"
+                id="exam_date"
+                name="exam_date"
+                required
+            >
+
+            <label for="total_marks">Total Marks *</label>
+            <input
+                type="number"
+                id="total_marks"
+                name="total_marks"
+                min="1"
+                value="100"
+                required
+            >
+
+            <button type="submit">Save Examination</button>
+        </form>
+
+        <a href="{% url 'examination_list' %}" class="back-link">
+            ← Back to Examinations
+        </a>
+    </div>
+</body>
+</html>

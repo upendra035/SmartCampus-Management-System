@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Upload - Smart Campus</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #2563eb;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            padding: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .download {
+            display: inline-block;
+            margin: 10px 0;
+            text-decoration: none;
+            color: #059669;
+            font-weight: bold;
+        }
+
+        .messages {
+            background: #e0f2fe;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Smart Campus Bulk Upload</h1>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Student Upload -->
+
+    <div class="card">
+
+        <h2>Bulk Upload Students</h2>
+
+        <p>Upload student details using an Excel file. Department aliases are accepted (Computer Science → CSE, Electronics → ECE, Mechanical → MECH).</p>
+
+        <a class="download"
+           href="{% url 'download_student_template' %}">
+            Download Student Excel Template
+        </a>
+
+        <form method="POST"
+              action="{% url 'bulk_upload_students' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input type="file"
+                   name="upload_file"
+                   accept=".xlsx"
+                   required>
+
+            <button type="submit">
+                Upload Students
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- Faculty Upload -->
+
+    <div class="card">
+
+        <h2>Bulk Upload Faculty</h2>
+
+        <p>Upload faculty details using an Excel file. Department aliases are accepted (Computer Science → CSE, Electronics → ECE, Mechanical → MECH).</p>
+
+        <a class="download"
+           href="{% url 'download_faculty_template' %}">
+            Download Faculty Excel Template
+        </a>
+
+        <form method="POST"
+              action="{% url 'bulk_upload_faculty' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input type="file"
+                   name="upload_file"
+                   accept=".xlsx"
+                   required>
+
+            <button type="submit">
+                Upload Faculty
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Parent bulk upload -->
+    <div class="card">
+        <h2>Bulk Upload Parents / Guardians</h2>
+        <p>Columns: full_name, email, phone, student_id, relationship (Father, Mother, Guardian). Parent login setup is available after import from the Parent list.</p>
+        <a class="download" href="{% url 'download_parent_template' %}">Download Parent Template</a>
+        <form method="POST" action="{% url 'bulk_upload_parents' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Parents</button>
+        </form>
+    </div>
+
+    <!-- Book bulk upload -->
+    <div class="card">
+        <h2>Bulk Upload Library Books</h2>
+        <p>Columns: book_id, title, author, category, publisher, total_copies. Imported books start with all copies available.</p>
+        <a class="download" href="{% url 'download_book_template' %}">Download Books Template</a>
+        <form method="POST" action="{% url 'bulk_upload_books' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Books</button>
+        </form>
+    </div>
+
+
+    <!-- Examination results bulk upload -->
+    <div class="card">
+        <h2>Bulk Upload Exam Results</h2>
+        <p>Excel columns: student_id, exam_name, subject, exam_date (YYYY-MM-DD), total_marks, marks_obtained, remarks.
+        Student IDs must already exist. New examinations are created automatically. Existing results are not overwritten;
+        duplicate result rows are reported as errors.</p>
+        <a class="download" href="{% url 'download_exam_result_template' %}">Download Exam Results Template</a>
+        <form method="POST" action="{% url 'bulk_upload_exam_results' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Exam Results</button>
+        </form>
+    </div>
+
+    <!-- Student attendance bulk upload -->
+    <div class="card">
+        <h2>Bulk Upload Student Attendance</h2>
+        <p>Excel columns: student_id, date (YYYY-MM-DD), status (Present/Absent/Late), remarks. Existing attendance for the same student/date will be updated.</p>
+        <a class="download" href="{% url 'download_student_attendance_template' %}">Download Student Attendance Template</a>
+        <form method="POST" action="{% url 'bulk_upload_student_attendance' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Student Attendance</button>
+        </form>
+    </div>
+
+    <!-- Faculty attendance bulk upload -->
+    <div class="card">
+        <h2>Bulk Upload Faculty Attendance</h2>
+        <p>Excel columns: faculty_id, date (YYYY-MM-DD), status (Present/Absent/Late), remarks. Existing attendance for the same faculty/date will be updated.</p>
+        <a class="download" href="{% url 'download_faculty_attendance_template' %}">Download Faculty Attendance Template</a>
+        <form method="POST" action="{% url 'bulk_upload_faculty_attendance' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Faculty Attendance</button>
+        </form>
+    </div>
+
+    <a href="/" class="back">← Back to Home</a>
+
+
+    <div class="card">
+        <h2>Bulk Upload Fees</h2>
+        <p>Accepts the template or Student, Total Amount, Paid Amount, Balance Amount, Due Date, Payment Status. Student may be an existing ID or unique full name. Dates: YYYY-MM-DD.</p>
+        <a class="download" href="{% url 'download_fee_template' %}">Download Fees Excel Template</a>
+        <form method="POST" action="{% url 'bulk_upload_fees' %}" enctype="multipart/form-data">
+            {% csrf_token %}<input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Fees</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Bulk Upload Timetable</h2>
+        <p>Columns: department, year, section, subject, faculty_id, day, start_time, end_time, room_number. Faculty may be an existing ID or unique full name; Room is also accepted. Upload a shared student/faculty schedule only once.</p>
+        <a class="download" href="{% url 'download_timetable_template' %}">Download Timetable Excel Template</a>
+        <form method="POST" action="{% url 'bulk_upload_timetable' %}" enctype="multipart/form-data">
+            {% csrf_token %}<input type="file" name="upload_file" accept=".xlsx" required>
+            <button type="submit">Upload Timetable</button>
+        </form>
+    </div>
+    {% if request.session.bulk_upload_summary %}
+    <div class="card">
+        <h2>{{ request.session.bulk_upload_summary.title }} — Results</h2>
+        <p>Successful: {{ request.session.bulk_upload_summary.imported }} |
+           Failed: {{ request.session.bulk_upload_summary.failed }} |
+           Skipped: {{ request.session.bulk_upload_summary.skipped }} |
+           Duplicates: {{ request.session.bulk_upload_summary.duplicates }}</p>
+        {% if request.session.bulk_upload_summary.errors %}
+        <h3>Row-wise errors</h3><ul>{% for error in request.session.bulk_upload_summary.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

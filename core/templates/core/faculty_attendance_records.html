@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Attendance Records</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #2c3e50; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #34495e;
+            color: white;
+        }
+        .Present { color: green; font-weight: bold; }
+        .Absent { color: red; font-weight: bold; }
+        .Late { color: orange; font-weight: bold; }
+        .back {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a class="back" href="{% url 'faculty_dashboard' %}">← Dashboard</a>
+
+    <h2>Attendance Records</h2>
+    <p>Faculty: {{ faculty.full_name }} | Department: {{ faculty.department }}</p>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.date }}</td>
+            <td>{{ record.student.student_id }}</td>
+            <td>{{ record.student.full_name }}</td>
+            <td class="{{ record.status }}">{{ record.status }}</td>
+            <td>{{ record.remarks|default:"-" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No attendance records found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+{% load static custom_filters %}
+<html lang="en-IN">
+
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+        }
+
+        .header {
+            background: #1e3a8a;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        .logout {
+            background: #dc2626;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <a href="{% url 'account_password_change' %}" style="color:white;margin-right:12px">Change Password</a> <a href="{% url 'student_logout' %}" class="logout">Logout</a>
+
+        <h1>Student Dashboard</h1>
+        <p>Welcome, {{ student.full_name }}!</p>
+    </div>
+
+    <div class="container">
+
+        <div class="card"><h2>Leave Requests</h2><p>Apply for leave and track approval status.</p><a href="{% url 'leave_request_portal' %}">Open Leave Requests</a></div>
+
+        <div class="card">
+            <h2>My Profile</h2>
+
+            <p><b>Student ID:</b> {{ student.student_id }}</p>
+            <p><b>Name:</b> {{ student.full_name }}</p>
+            <p><b>Email:</b> {{ student.email }}</p>
+            <p><b>Department:</b> {{ student.department }}</p>
+            <p><b>Phone:</b> {{ student.phone }}</p>
+            <p><b>Year:</b> {{ student.year }}</p>
+        </div>
+
+        <div class="card">
+            <h2>My Attendance</h2>
+
+            <p><b>Total Classes:</b> {{ total_classes }}</p>
+
+            <p><b>Present Classes:</b> {{ present_classes }}</p>
+
+            <h3>Attendance Percentage: {{ attendance_percentage }}%</h3>
+
+            {% if attendance_percentage >= 75 %}
+            <p style="color: green;">
+                Good! Your attendance is above 75%.
+            </p>
+            {% else %}
+            <p style="color: red;">
+                Attendance is below 75%. Please attend more classes.
+            </p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>My Examination Results</h2>
+
+            <p><b>Total Marks Obtained:</b> {{ total_marks_obtained }}</p>
+
+            <p><b>Total Maximum Marks:</b> {{ total_max_marks }}</p>
+
+            <h3>Overall Percentage: {{ result_percentage }}%</h3>
+
+            <hr>
+
+            <h3>Subject-wise Results</h3>
+
+            {% if exam_result_groups %}
+            {% for category, group_results in exam_result_groups.items %}
+            <h4>{{ category }}</h4>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+                <tr style="background:#2563eb; color:white;">
+                    <th style="padding:10px;">Exam</th><th style="padding:10px;">Subject</th><th style="padding:10px;">Marks</th><th style="padding:10px;">Maximum Marks</th><th style="padding:10px;">Grade</th>
+                </tr>
+                {% for result in group_results %}
+                <tr><td style="padding:10px;border:1px solid #ddd;">{{ result.examination.exam_name }}</td>
+                    <td style="padding:10px;border:1px solid #ddd;">{{ result.examination.subject }}</td>
+                    <td style="padding:10px;border:1px solid #ddd;">{{ result.marks_obtained }}</td>
+                    <td style="padding:10px;border:1px solid #ddd;">{{ result.examination.total_marks }}</td>
+                    <td style="padding:10px;border:1px solid #ddd;">{{ result.grade }}</td></tr>
+                {% endfor %}
+            </table>
+            {% endfor %}
+            {% else %}
+            <p>No examination results available yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>💰 My Fee Details</h2>
+
+            <p><b>Total Fees:</b> ₹{{ total_fee|indian_amount }}</p>
+            <p><b>Amount Paid:</b> ₹{{ total_paid|indian_amount }}</p>
+
+            <h3 style="color: {% if total_balance > 0 %}red{% else %}green{% endif %};">
+                Pending Balance: ₹{{ total_balance|indian_amount }}
+            </h3>
+
+            {% if fees %}
+            <table style="width:100%; border-collapse:collapse; margin-top:15px;">
+                <tr style="background:#2563eb; color:white;">
+                    <th style="padding:10px;">Due Date</th>
+                    <th style="padding:10px;">Total Fee</th>
+                    <th style="padding:10px;">Paid</th>
+                    <th style="padding:10px;">Balance</th>
+                    <th style="padding:10px;">Status</th>
+                </tr>
+
+                {% for fee in fees %}
+                <tr>
+                    <td style="padding:10px; border:1px solid #ddd;">{{ fee.due_date }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">₹{{ fee.total_amount|indian_amount }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">₹{{ fee.paid_amount|indian_amount }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">₹{{ fee.balance_amount|indian_amount }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">{{ fee.payment_status }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>No fee records available.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>📅 My Class Timetable</h2>
+
+            {% if timetable %}
+            <table style="width:100%; border-collapse:collapse; margin-top:15px;">
+                <tr style="background:#2563eb; color:white;">
+                    <th style="padding:10px;">Day</th>
+                    <th style="padding:10px;">Subject</th>
+                    <th style="padding:10px;">Faculty</th>
+                    <th style="padding:10px;">Time</th>
+                    <th style="padding:10px;">Room</th>
+                </tr>
+
+                {% for item in timetable %}
+                <tr>
+                    <td style="padding:10px; border:1px solid #ddd;">{{ item.day }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">{{ item.subject }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">{{ item.faculty.full_name }}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        {{ item.start_time }} - {{ item.end_time }}
+                    </td>
+                    <td style="padding:10px; border:1px solid #ddd;">{{ item.room_number }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>No timetable available for your department and year.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>📚 My Library Books</h2>
+
+            {% if issued_books %}
+            <table style="width:100%; border-collapse:collapse; margin-top:15px;">
+                <tr style="background:#2563eb; color:white;">
+                    <th style="padding:10px;">Book Name</th>
+                    <th style="padding:10px;">Issue Date</th>
+                    <th style="padding:10px;">Due Date</th>
+                    <th style="padding:10px;">Return Date</th>
+                    <th style="padding:10px;">Status</th>
+                    <th style="padding:10px;">Fine</th>
+                </tr>
+
+                {% for issue in issued_books %}
+                <tr>
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        {{ issue.book.title }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        {{ issue.issue_date }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        {{ issue.due_date }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        {{ issue.return_date|default:"Not Returned" }}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        {% if issue.is_returned %}
+                        <span style="color:green;">Returned</span>
+                        {% else %}
+                        <span style="color:red;">Not Returned</span>
+                        {% endif %}
+                    </td>
+
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        ₹{{ issue.fine_amount|indian_amount }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>No books issued to you currently.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h2>🔔 Campus Notifications</h2>
+
+            {% if notifications %}
+            {% for notification in notifications %}
+            <div style="padding:15px; margin:10px 0;
+                        background:#f8fafc;
+                        border-left:4px solid #2563eb;
+                        border-radius:8px;">
+
+                <h3>{{ notification.title }}</h3>
+
+                <p>{{ notification.message }}</p>
+
+                <small>
+                    {{ notification.created_at|date:"d-m-Y, h:i A" }}
+                </small>
+            </div>
+            {% endfor %}
+            {% else %}
+            <p>No notifications available.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>

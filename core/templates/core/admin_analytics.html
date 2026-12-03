@@ -1,0 +1,41 @@
+<!doctype html>
+{% load static custom_filters %}
+<html lang="en-IN"><head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Analytics | Smart Campus</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#1d2b42;margin:0;padding:24px}
+main{max-width:1200px;margin:auto;background:#fff;padding:24px;border-radius:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{border:1px solid #dce4ef;border-radius:10px;padding:16px}.value{font-size:26px;font-weight:700;color:#2459c4}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border-bottom:1px solid #e4eaf2;padding:9px;text-align:left}
+a{color:#2459c4;margin-right:12px}.section{margin-top:26px}.bar{background:#e9f0ff;height:16px;border-radius:5px;overflow:hidden}.bar span{display:block;background:#2459c4;height:100%}
+@media(max-width:600px){body{padding:8px}main{padding:14px}}
+</style></head><body><main>
+<h1>Admin Dashboard & Reports</h1><p><a href="/">Home</a> | Admin-only analytics (current records in the database).</p>
+<div class="cards">
+<div class="card"><div>Students</div><div class="value">{{ student_count }}</div></div>
+<div class="card"><div>Faculty</div><div class="value">{{ faculty_count }}</div></div>
+<div class="card"><div>Parents</div><div class="value">{{ parent_count }}</div></div>
+<div class="card"><div>Attendance</div><div class="value">{{ attendance_percent }}%</div><small>{{ attendance_map.Present|default:0 }} present of {{ attendance_total }} records</small></div>
+<div class="card"><div>Exam results entered</div><div class="value">{{ exam_stats.result_count|default:0 }}</div><small>Average marks: {{ exam_stats.average_marks|default:"—" }}</small></div>
+<div class="card"><div>Fee paid</div><div class="value">₹{{ fee_paid|indian_amount }}</div><small>Pending balance: ₹{{ fee_pending|indian_amount }}</small></div>
+<div class="card"><div>Library titles</div><div class="value">{{ library_stats.book_titles }}</div><small>{{ library_stats.copies_available }} copies available</small></div>
+<div class="card"><div>Active library loans</div><div class="value">{{ library_stats.active_issues }}</div><small>Overdue: {{ library_stats.overdue }}</small></div>
+<div class="card"><div>Low attendance students</div><div class="value">{{ low_attendance_students }}</div><small>Below {{ low_attendance_threshold }}% (overall records)</small></div>
+</div>
+<section class="section"><h2>Department-wise student counts</h2>
+<table><thead><tr><th>Department</th><th>Students</th></tr></thead><tbody>{% for row in students_by_department %}<tr><td>{{ row.department }}</td><td>{{ row.total }}</td></tr>{% empty %}<tr><td colspan="2">No student records</td></tr>{% endfor %}</tbody></table></section>
+<section class="section"><h2>Department-wise faculty counts</h2>
+<table><thead><tr><th>Department</th><th>Faculty</th></tr></thead><tbody>{% for row in faculty_by_department %}<tr><td>{{ row.department }}</td><td>{{ row.total }}</td></tr>{% empty %}<tr><td colspan="2">No faculty records</td></tr>{% endfor %}</tbody></table></section>
+<section class="section"><h2>Attendance status breakdown</h2>
+<table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody>{% for status,total in attendance_map.items %}<tr><td>{{ status }}</td><td>{{ total }}</td></tr>{% endfor %}</tbody></table></section>
+<section class="section"><h2>Monthly attendance volume</h2>
+<table><thead><tr><th>Month</th><th>Attendance entries</th></tr></thead><tbody>
+{% for row in monthly_attendance %}<tr><td>{{ row.month|date:"Y-m" }}</td><td>{{ row.total }}</td></tr>{% empty %}<tr><td colspan="2">No attendance history</td></tr>{% endfor %}
+</tbody></table></section>
+<section class="section"><h2>CSV exports</h2>
+<p>Download data for use in Excel. These files contain personal information; keep them private.</p>
+{% for type,label in export_types %}<a href="{% url 'report_export' %}?type={{ type }}">{{ label }} CSV</a>{% endfor %}
+</section>
+</main></body></html>

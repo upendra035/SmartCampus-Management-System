@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Attendance | Smart Campus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            color: #243b55;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 18px;
+            text-align: center;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Mark Attendance</h1>
+        <p class="subtitle">Smart Campus Management System</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if message.tags == 'error' %}error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="student">Select Student *</label>
+            <select name="student" id="student" required>
+                <option value="">-- Select Student --</option>
+
+                {% for student in students %}
+                    <option value="{{ student.pk }}">
+                        {{ student.student_id }} - {{ student.full_name }}
+                    </option>
+                {% empty %}
+                    <option value="" disabled>No students available</option>
+                {% endfor %}
+            </select>
+
+            <label for="date">Attendance Date *</label>
+            <input
+                type="date"
+                name="date"
+                id="date"
+                required
+            >
+
+            <label for="status">Attendance Status *</label>
+            <select name="status" id="status" required>
+                <option value="">-- Select Status --</option>
+                <option value="Present">Present</option>
+                <option value="Absent">Absent</option>
+                <option value="Late">Late</option>
+            </select>
+
+            <label for="remarks">Remarks (Optional)</label>
+            <input
+                type="text"
+                name="remarks"
+                id="remarks"
+                placeholder="Enter remarks if any"
+                maxlength="255"
+            >
+
+            <button type="submit">Save Attendance</button>
+        </form>
+
+        <a href="{% url 'attendance_list' %}" class="back-link">
+            ← Back to Attendance Records
+        </a>
+
+    </div>
+</body>
+</html>

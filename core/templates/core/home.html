@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Campus Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #173b70;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        header h1 {
+            font-size: 27px;
+        }
+
+        header p {
+            margin-top: 8px;
+            color: #dbeafe;
+        }
+
+        nav {
+            background: white;
+            padding: 16px 8%;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        nav a {
+            display: inline-block;
+            color: #173b70;
+            text-decoration: none;
+            margin-right: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #2563eb;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .hero {
+            margin: 35px auto;
+            width: 84%;
+            padding: 45px;
+            border-radius: 14px;
+            background: #dceafe;
+        }
+
+        .hero h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .modules {
+            width: 84%;
+            margin: 35px auto;
+        }
+
+        .modules>h2 {
+            margin-bottom: 22px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000010;
+            transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px #00000018;
+        }
+
+        /* Clickable module cards */
+        .module-card {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 195px;
+            padding: 25px;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            border-color: #93b4ee;
+        }
+
+        .module-card:focus-visible {
+            outline: 3px solid #2563eb;
+            outline-offset: -3px;
+        }
+
+        .card h3 {
+            color: #173b70;
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        .card p {
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .card-label {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        /* Modules not implemented yet */
+        .coming-soon {
+            opacity: 0.8;
+        }
+
+        .coming-soon .module-card {
+            cursor: default;
+        }
+
+        footer {
+            text-align: center;
+            background: #173b70;
+            color: white;
+            padding: 20px;
+            margin-top: 45px;
+        }
+
+        @media (max-width: 1000px) {
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px 6%;
+            }
+
+            nav {
+                padding: 16px 6%;
+            }
+
+            nav a {
+                margin-right: 14px;
+                margin-bottom: 5px;
+            }
+
+            .hero {
+                width: 90%;
+                padding: 28px;
+            }
+
+            .hero h2 {
+                font-size: 25px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .modules {
+                width: 90%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Smart Campus</h1>
+        <p>Smart Campus Management System</p>
+    </header>
+
+    <nav>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#modules">Modules</a>
+        <a href="{% url 'student_login' %}">Student Portal</a>
+        <a href="{% url 'faculty_login' %}">Faculty Portal</a>
+        <a href="{% url 'parent_login' %}">Parent Portal</a>
+        <a href="/admin/">Admin</a>
+    </nav>
+
+    <main>
+
+        <section class="hero campus-hero">
+            <h2>Welcome to Smart Campus Management System</h2>
+
+            <p>
+                A centralized platform to manage students, faculty,
+                attendance, examinations and academic activities
+                efficiently in one place.
+            </p>
+        </section>
+
+        <section class="modules" id="modules">
+
+            <h2>Our Modules</h2>
+            <p style="margin-bottom:18px"><a href="{% url 'admin_analytics' %}">Admin Analytics &amp; Reports</a> | <a href="{% url 'leave_review_list' %}">Leave Request Approvals</a> | <a href="{% url 'report_export' %}?type=students">Export Student CSV</a> | <a href="{% url 'bulk_upload_page' %}">Bulk Upload</a></p>
+
+            <div class="cards">
+
+                <!-- Student Management -->
+                <div class="card">
+                    <a href="{% url 'student_list' %}" class="module-card">
+
+                        <h3>Student Management</h3>
+
+                        <p>
+                            Manage student records and information.
+                        </p>
+
+                        <span class="card-label">
+                            Open Module &rarr;
+                        </span>
+
+                    </a>
+                </div>
+
+                <!-- Faculty Management -->
+                <div class="card">
+                    <a href="{% url 'faculty_list' %}" class="module-card">
+
+                        <h3>Faculty Management</h3>
+
+                        <p>
+                            Manage faculty details and departments.
+                        </p>
+
+                        <span class="card-label">
+                            Open Module &rarr;
+                        </span>
+
+                    </a>
+                </div>
+
+                <!-- Attendance -->
+                <div class="card">
+                    <div class="module-card">
+
+                        <h3>Attendance</h3>
+
+                        <p>
+                            Maintain and track student attendance records.
+                        </p>
+
+                        <a href="{% url 'attendance_list' %}" class="card-label">Manage Student Attendance</a><br><br>
+                        <a href="{% url 'admin_faculty_attendance' %}" class="card-label">Manage Faculty Attendance</a><br><br>
+                        <a href="{% url 'bulk_upload_page' %}" class="card-label">Bulk Attendance / Data Upload</a>
+
+                    </div>
+                </div>
+
+                <!-- Examinations -->
+                <div class="card">
+                    <a href="{% url 'examination_list' %}" class="module-card">
+                        <h3>Examinations</h3>
+
+                        <p>
+                            Organise examination details and student results.
+                        </p>
+
+                        <span class="card-label">
+                            Manage Examinations
+                        </span>
+                    </a>
+                </div>
+
+                <div class="card">
+                    <a href="{% url 'result_list' %}" class="module-card">
+                        <h3>Exam Results</h3>
+                        <p>Manage student marks, grades and academic performance.</p>
+                        <span class="card-label">Manage Results</span>
+                    </a>
+                </div>
+
+                <div class="card">
+                    <a href="{% url 'timetable_list' %}" class="module-card">
+                        <h3>Timetable Management</h3>
+                        <p>Manage class schedules, subjects and faculty timings.</p>
+                        <span class="card-label">Manage Timetable</span>
+                    </a>
+                </div>
+
+                <div class="card">
+                    <a href="{% url 'fees_list' %}" class="module-card">
+                        <h3>Fees Management</h3>
+                        <p>Manage student fees, payments and pending dues.</p>
+                        <span class="card-label">Manage Fees</span>
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h3>Library Management</h3>
+                    <p>Manage books, issue books and track returns.</p>
+
+                    <a href="{% url 'book_list' %}">Manage Books</a>
+                    <br><br>
+
+                    <a href="{% url 'issue_book' %}">Issue Book</a>
+                    <br><br>
+
+                    <a href="{% url 'issued_books' %}">Issued Books</a>
+                </div>
+
+                <div class="card">
+                    <h3>Notifications Management</h3>
+
+                    <p>Create and manage campus announcements.</p>
+
+                    <a href="{% url 'add_notification' %}">
+                        Create Notification
+                    </a>
+
+                    <br><br>
+
+                    <a href="{% url 'notification_list' %}">
+                        View Notifications
+                    </a>
+                </div>
+
+                <div class="card">
+                    <h3>👨‍👩‍👧 Parent Management</h3>
+                    <p>Manage parent details and student connections.</p>
+                    <a href="{% url 'parent_list' %}">View Parents</a>
+                </div>
+
+                <div class="card">
+                    <a href="{% url 'bulk_upload_page' %}" class="module-card">
+                        <h3>Bulk Data Upload</h3>
+                        <p>Import Students, Faculty and both attendance types from Excel templates.</p>
+                        <span class="card-label">Open Bulk Upload &rarr;</span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Campus Management System</p>
+    </footer>
+
+<p><a href="/admin/analytics/">Admin Analytics & Reports (staff only)</a></p><p><a href="/admin/leave-requests/">Leave Request Approvals (staff only)</a></p></body>
+
+</html>

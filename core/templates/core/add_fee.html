@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Add Student Fee</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; padding: 30px; }
+        .container { max-width: 550px; margin: auto; background: white; padding: 25px; border-radius: 10px; }
+        h2 { color: #18324b; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; margin-top: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; margin-top: 20px; background: #2563eb; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section class="campus-hero page-banner"><h2>Add Student Fee</h2><p>Enter fee details and payment dates.</p></section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Select Student</label>
+        <select name="student" required>
+            <option value="">Select Student</option>
+            {% for student in students %}
+                <option value="{{ student.pk }}">{{ student.full_name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Total Amount</label>
+        <input type="number" name="total_amount" min="0.01" step="0.01" required>
+
+        <label>Paid Amount</label>
+        <input type="number" name="paid_amount" min="0" step="0.01" value="0" required>
+
+        <label>Due Date</label>
+        <input type="date" name="due_date" required>
+
+        <label>Payment Date</label>
+        <input type="date" name="payment_date">
+
+        <button type="submit">Save Fee Details</button>
+    </form>
+
+    <br>
+    <a href="{% url 'fees_list' %}">Back to Fees</a>
+</div>
+</body>
+</html>

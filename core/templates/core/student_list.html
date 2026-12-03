@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+        h1 { color: #243b64; }
+        .btn {
+            display: inline-block;
+            background: #2459c4;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #eaf0ff;
+        }
+        .back { color: #2459c4; }
+        .message { padding: 10px; background: #e5f8e9; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Student Management</h1>
+
+    <a class="btn" href="{% url 'add_student' %}">+ Add Student</a>
+    <a class="back" href="/">Back to Home</a>
+
+    <form method="get" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 20px;">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search name, ID, email" aria-label="Search students">
+        <select name="department" aria-label="Department filter">
+            <option value="">All departments</option>
+            {% for d in departments %}<option value="{{ d }}" {% if department_filter == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+        </select>
+        <select name="year" aria-label="Year filter">
+            <option value="">All years</option>
+            {% for y in "1234" %}<option value="{{ y }}" {% if year_filter == y %}selected{% endif %}>Year {{ y }}</option>{% endfor %}
+        </select>
+        <button type="submit">Search / Filter</button><a href="{% url 'student_list' %}">Reset</a>
+    </form>
+
+
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Phone</th>
+                <th>Year</th>
+                <th>Portal Login</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.student_id }}</td>
+                <td>{{ student.full_name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.department }}</td>
+                <td>{{ student.phone }}</td>
+                <td>{{ student.year }}</td>
+                <td><a href="{% url 'student_account_setup' student.id %}">{% if student.user %}Reset Password{% else %}Set Up Login{% endif %}</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7">No students added yet. Click Add Student to begin.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <nav aria-label="Pagination" style="margin-top:18px;">
+      {% if students.has_previous %}<a href="?q={{ q|urlencode }}&department={{ department_filter|urlencode }}&year={{ year_filter|urlencode }}&page={{ students.previous_page_number }}">Previous</a>{% endif %}
+      <span>Page {{ students.number }} of {{ students.paginator.num_pages }}</span>
+      {% if students.has_next %}<a href="?q={{ q|urlencode }}&department={{ department_filter|urlencode }}&year={{ year_filter|urlencode }}&page={{ students.next_page_number }}">Next</a>{% endif %}
+    </nav>
+</div>
+</body>
+</html>
+
+
+
+         

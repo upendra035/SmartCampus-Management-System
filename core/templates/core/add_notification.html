@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en-IN">
+<head>
+    <link rel="stylesheet" href="{% static 'core/css/campus-theme.css' %}">
+    <title>Add Notification</title>
+</head>
+<body>
+
+    <h1>Create Notification</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Notification Title:</label><br>
+        <input type="text" name="title" required>
+        <br><br>
+
+        <label>Message:</label><br>
+        <textarea name="message" required></textarea>
+        <br><br>
+
+        <label>Target Audience:</label><br>
+        <select name="audience" required>
+            <option value="All">All</option>
+            <option value="Students">Students</option>
+            <option value="Faculty">Faculty</option>
+            <option value="Parents">Parents</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Publish Notification</button>
+    </form>
+
+    <br>
+    <a href="{% url 'notification_list' %}">View Notifications</a>
+
+</body>
+</html>
