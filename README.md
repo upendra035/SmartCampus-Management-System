@@ -83,6 +83,48 @@ flowchart TD
     G --> H[(MySQL Database)]
     F --> I[Excel Bulk Import]
 ```
+## Application Screenshots
+
+### Home Page
+
+![SmartCampus Home Page](docs/screenshots/home-page.webp)
+
+### Academic and Administrative Modules
+
+![Project Modules](docs/screenshots/modules.webp)
+
+### Admin Dashboard and Reports
+
+![Admin Dashboard](docs/screenshots/admin-dashboard.webp)
+
+### Student Login
+
+![Student Login](docs/screenshots/student-login.webp)
+
+### Faculty Dashboard
+
+![Faculty Dashboard](docs/screenshots/faculty-dashboard.webp)
+
+### Parent Login
+
+![Parent Login](docs/screenshots/parent-login.webp)
+
+### Leave Request Management
+
+![Leave Management](docs/screenshots/leave-management.webp)
+
+### Excel Bulk Data Upload
+
+![Bulk Upload](docs/screenshots/bulk-upload.webp)
+
+### Notifications Management
+
+![Notifications](docs/screenshots/notifications.webp)
+
+### Django Administration
+
+![Django Administration](docs/screenshots/django-admin.webp)
+
 
 ## 6. Project Structure
 
